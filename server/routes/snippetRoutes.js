@@ -1,6 +1,7 @@
 import express from "express";
-const router = express.Router();
+import { createSnippet, getAllSnippets, updateSnippet, deleteSnippet } from "../controllers/snippetController.js"
 
+const router = express.Router();
 
 router.post("/", createSnippet)
 router.get("/", getAllSnippets)

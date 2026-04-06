@@ -55,10 +55,10 @@ export const updateSnippet = async (req, res) => {
 export const deleteSnippet = async (req, res) => {
     const { id } = req.params
     try {
-        const snippet = await db.snippet.delete({
+        await db.snippet.delete({
             where: { id }
         })
-        res.status(200).json(snippet)
+        res.status(200).json({message:"Snippet deleted successfully"})
     } catch (error) {
         res.status(500).json({ message: "Failed to delete snippet", error: error.message })
     }
