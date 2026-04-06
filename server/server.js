@@ -1,16 +1,12 @@
-import express from "express";
+import app from "./app.js";
 import { config } from "dotenv";
-import cors from "cors"
-config()
-const app = express();
 
-const PORT=process.env.PORT || 4545;
-app.use(express.json());
-app.use(express.urlencoded({extended:true}))
-app.use(cors())
-app.get('/',(req,res)=>{
-    res.send("server is healthy")
-})
-app.listen(PORT, () => {
+config();
+
+const PORT = process.env.PORT || 4545;
+
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
     console.log(`server is running on port ${PORT}`);
-});
+  });
+}
